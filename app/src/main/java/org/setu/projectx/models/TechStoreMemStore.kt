@@ -19,14 +19,12 @@ class TechStoreMemStore {
     }
 
     fun create(store: TechStore) {
-        store.validate()
         store.id = lastId.incrementAndGet()
         stores.add(store)
         Timber.i("Created store [id=${store.id}, name=${store.name}, city=${store.city}]")
     }
 
     fun update(store: TechStore): Boolean {
-        store.validate()
         val foundStore = findOne(store.id)
         return if (foundStore != null) {
             foundStore.name = store.name

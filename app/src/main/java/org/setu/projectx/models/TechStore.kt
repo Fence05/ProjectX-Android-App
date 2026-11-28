@@ -16,15 +16,8 @@ data class TechStore(
     var isFavorite: Boolean = false,
     var imageUri: String? = null
 ) {
-    fun validate() {
-        require(name.isNotBlank()) {
-            "Store name must not be empty."
-        }
-        require(latitude.isFinite() && latitude in -90.0..90.0) {
-            "Latitude must be between -90 and 90."
-        }
-        require(longitude.isFinite() && longitude in -180.0..180.0) {
-            "Longitude must be between -180 and 180."
-        }
+    fun validateNote() {
+        require(note.length <= 500) { "Note is too long (maximum 500 characters)." }
+        require(note.isNotBlank()) { "Note cannot be empty." }
     }
 }
