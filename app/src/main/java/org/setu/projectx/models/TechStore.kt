@@ -13,5 +13,18 @@ data class TechStore(
     var latitude: Double = 0.0,
     var longitude: Double = 0.0,
     var note: String = "",
-    var isFavorite: Boolean = false
-)
+    var isFavorite: Boolean = false,
+    var imageUri: String? = null
+) {
+    fun validate() {
+        require(name.isNotBlank()) {
+            "Store name must not be empty."
+        }
+        require(latitude.isFinite() && latitude in -90.0..90.0) {
+            "Latitude must be between -90 and 90."
+        }
+        require(longitude.isFinite() && longitude in -180.0..180.0) {
+            "Longitude must be between -180 and 180."
+        }
+    }
+}
