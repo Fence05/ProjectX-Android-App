@@ -24,6 +24,8 @@
     <string name="remove_favorite">Remove Favorite</string>
     <string name="btn_edit_note">Edit Note</string>
     <string name="btn_remove_recommended">Remove Recommended</string>
+    <string name="btn_view_details">View Details</string>
+    <string name="title_store_detail">Store Details</string>
     <string name="latitude_label">Lat:</string>
     <string name="longitude_label">Long:</string>
 
