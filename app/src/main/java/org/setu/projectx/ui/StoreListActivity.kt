@@ -38,14 +38,8 @@ class StoreListActivity : AppCompatActivity() {
 
         adapter = TechStoreAdapter(
             stores = AppData.TechStores.findAll(),
-            onEdit = { store ->
-                editStore(store)
-            },
-            onDelete = { store ->
-                deleteStore(store)
-            },
-            onFavoriteToggle = { store ->
-                toggleFavorite(store)
+            onDetails = { store ->
+                viewDetails(store)
             }
         )
 
@@ -134,19 +128,9 @@ class StoreListActivity : AppCompatActivity() {
             .show()
     }
 
-    private fun editStore(store: TechStore) {
-        val intent = Intent(this, MainActivity::class.java)
+    private fun viewDetails(store: TechStore) {
+        val intent = Intent(this, StoreDetailActivity::class.java)
         intent.putExtra("id", store.id)
         startActivity(intent)
-    }
-
-    private fun deleteStore(store: TechStore) {
-        AppData.TechStores.delete(store.id)
-        filterStores()
-    }
-
-    private fun toggleFavorite(store: TechStore) {
-        AppData.TechStores.toggleFavorite(store.id)
-        filterStores()
     }
 }

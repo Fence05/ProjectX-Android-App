@@ -11,8 +11,9 @@ import org.setu.projectx.R
 
 class TechStoreAdapter(
     private var stores: List<TechStore>,
-    private val onEdit: (TechStore) -> Unit,
-    private val onDelete: (TechStore) -> Unit,
+    private val onDetails: ((TechStore) -> Unit)? = null,
+    private val onEdit: ((TechStore) -> Unit)? = null,
+    private val onDelete: ((TechStore) -> Unit)? = null,
     private val onFavoriteToggle: ((TechStore) -> Unit)? = null,
     private val onNoteEdit: ((TechStore) -> Unit)? = null
 ) : RecyclerView.Adapter<TechStoreAdapter.MainHolder>() {
@@ -25,15 +26,14 @@ class TechStoreAdapter(
         val userFinishedNote: TextView? = itemView.findViewById(R.id.userFinishedNote)
         val userOwnNotes: TextView? = itemView.findViewById(R.id.userOwnNotes)
         val button_Edit_Note: Button? = itemView.findViewById(R.id.button_Edit_Note)
-        val favoritesButton: Button = itemView.findViewById(R.id.FavoritesButton)
-        val removeButton: Button? = itemView.findViewById(R.id.RemoveButton)
+        val favoritesButton: Button? = itemView.findViewById(R.id.FavoritesButton)
+        val detailsButton: Button? = itemView.findViewById(R.id.detailsButton)
     }
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): MainHolder {
         val layoutId = if (onNoteEdit != null) R.layout.favorites_card_store else R.layout.card_store
         val view = LayoutInflater.from(parent.context)
             .inflate(layoutId, parent, false)
-
         return MainHolder(view)
     }
 
@@ -43,7 +43,7 @@ class TechStoreAdapter(
     ) {
         val store = stores[position]
 
-        holder.storeTitle.text = "${position + 1}: ${store.name}"
+        holder.storeTitle.text = "${store.id}: ${store.name}"
         holder.cityText.text = store.city
         holder.coordinatesText.text = "Lat: ${store.latitude}, Long: ${store.longitude}"
         holder.descriptionText.text = store.description
@@ -56,13 +56,13 @@ class TechStoreAdapter(
             noteTextView?.visibility = View.GONE
         }
 
-        holder.favoritesButton.setText(
+        holder.favoritesButton?.setText(
             if (store.isFavorite) R.string.remove_favorite else R.string.save_favorite
         )
 
-        holder.itemView.setOnClickListener { onEdit(store) }
-        holder.removeButton?.setOnClickListener { onDelete(store) }
-        holder.favoritesButton.setOnClickListener { onFavoriteToggle?.invoke(store) }
+        holder.detailsButton?.setOnClickListener { onDetails?.invoke(store) }
+        holder.itemView.setOnClickListener { onEdit?.invoke(store) }
+        holder.favoritesButton?.setOnClickListener { onFavoriteToggle?.invoke(store) }
         holder.button_Edit_Note?.setOnClickListener { onNoteEdit?.invoke(store) }
     }
 

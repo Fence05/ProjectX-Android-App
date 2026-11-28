@@ -30,6 +30,9 @@
         <activity
             android:name=".ui.EditNoteActivity"
             android:exported="false" />
+        <activity
+            android:name=".ui.StoreDetailActivity"
+            android:exported="false" />
     </application>
 
 </manifest>
