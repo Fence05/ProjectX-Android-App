@@ -34,6 +34,7 @@ class TechStoreMemStore {
             foundStore.longitude = store.longitude
             foundStore.note = store.note
             foundStore.isFavorite = store.isFavorite
+            foundStore.imageUri = store.imageUri
             Timber.i("Updated store [id=${store.id}, name=${store.name}]")
             true
         } else {

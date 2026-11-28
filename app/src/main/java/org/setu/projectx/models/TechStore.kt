@@ -13,5 +13,11 @@ data class TechStore(
     var latitude: Double = 0.0,
     var longitude: Double = 0.0,
     var note: String = "",
-    var isFavorite: Boolean = false
-)
+    var isFavorite: Boolean = false,
+    var imageUri: String? = null
+) {
+    fun validateNote() {
+        require(note.length <= 500) { "Note is too long (maximum 500 characters)." }
+        require(note.isNotBlank()) { "Note cannot be empty." }
+    }
+}
