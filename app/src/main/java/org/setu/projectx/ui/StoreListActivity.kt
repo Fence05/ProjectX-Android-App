@@ -11,6 +11,7 @@ import androidx.recyclerview.widget.RecyclerView
 import org.setu.projectx.AppData
 import org.setu.projectx.R
 import org.setu.projectx.models.TechStore
+import timber.log.Timber
 
 class StoreListActivity : AppCompatActivity() {
 
@@ -93,6 +94,7 @@ class StoreListActivity : AppCompatActivity() {
 
             matchesQuery && matchesFilter
         }
+        Timber.d("Filtering stores. Query: '$currentQuery', Filter: $currentFilter, Result count: ${filtered.size}")
         adapter.updateStores(filtered)
     }
 
@@ -121,6 +123,7 @@ class StoreListActivity : AppCompatActivity() {
                     3 -> FilterType.PRICE_3
                     else -> FilterType.ALL
                 }
+                Timber.d("Selected filter option index $which, filter updated to $currentFilter")
                 filterStores()
                 dialog.dismiss()
             }
@@ -129,6 +132,7 @@ class StoreListActivity : AppCompatActivity() {
     }
 
     private fun viewDetails(store: TechStore) {
+        Timber.i("Viewing details for store id=${store.id}, name=${store.name}")
         val intent = Intent(this, StoreDetailActivity::class.java)
         intent.putExtra("id", store.id)
         startActivity(intent)
