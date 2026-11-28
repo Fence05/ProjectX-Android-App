@@ -18,14 +18,14 @@ class StoreDetailActivity : AppCompatActivity() {
     private lateinit var detailFavoriteButton: Button
     private lateinit var detailReturnButton: Button
 
-    private var storeId: Long = -1L
+    private var storeId: Long = 0L
     private var currentStore: TechStore? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_store_detail)
 
-        storeId = intent.getLongExtra("id", -1L)
+        storeId = intent.getLongExtra("id", 0L)
         Timber.d("StoreDetailActivity created for store id=$storeId")
 
         detailTitle = findViewById(R.id.detailTitle)
@@ -52,7 +52,7 @@ class StoreDetailActivity : AppCompatActivity() {
     }
 
     private fun loadStoreData() {
-        if (storeId != -1L) {
+        if (storeId > 0L) {
             currentStore = AppData.TechStores.findOne(storeId)
         }
         currentStore?.let { store ->

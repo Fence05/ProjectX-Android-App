@@ -26,9 +26,8 @@ class EditNoteActivity : AppCompatActivity() {
         val saveButton = findViewById<Button>(R.id.saveNoteButton)
         val cancelButton = findViewById<Button>(R.id.cancelNoteButton)
 
-        editingId = intent.getLongExtra("id", -1L)
-            .takeIf { it != -1L } ?: intent.getLongExtra("store_id", -1L)
-            .takeIf { it != -1L }
+        editingId = intent.extras?.getLong("id")?.takeIf { it > 0 }
+            ?: intent.extras?.getLong("store_id")?.takeIf { it > 0 }
 
         if (editingId != null) {
             loadExistingNote(editingId!!)
