@@ -1,4 +1,4 @@
-package org.setu.androidx.models
+package org.setu.projectx.models
 
 /**
  * Data class representing a single tech store or repair shop.

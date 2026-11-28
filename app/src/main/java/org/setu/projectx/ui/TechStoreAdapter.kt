@@ -6,7 +6,7 @@ import android.view.ViewGroup
 import android.widget.Button
 import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
-import org.setu.androidx.models.TechStore
+import org.setu.projectx.models.TechStore
 import org.setu.projectx.R
 
 class TechStoreAdapter(

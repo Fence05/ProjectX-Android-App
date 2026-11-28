@@ -1,6 +1,6 @@
 package org.setu.projectx
 
-import org.setu.androidx.models.TechStoreMemStore
+import org.setu.projectx.models.TechStoreMemStore
 
 object AppData {
     val TechStores = TechStoreMemStore().also { store ->

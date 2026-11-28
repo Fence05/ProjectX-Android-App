@@ -1,4 +1,4 @@
-package org.setu.androidx.models
+package org.setu.projectx.models
 
 import java.util.concurrent.atomic.AtomicLong
 

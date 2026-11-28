@@ -6,7 +6,7 @@ import android.widget.Button
 import androidx.appcompat.app.AppCompatActivity
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
-import org.setu.androidx.models.TechStore
+import org.setu.projectx.models.TechStore
 import org.setu.projectx.AppData
 import org.setu.projectx.R
 

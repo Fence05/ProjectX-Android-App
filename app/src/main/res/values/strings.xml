@@ -9,6 +9,15 @@
     <!-- Store List Activity -->
     <string name="title_tech_stores">Tech Stores</string>
     <string name="btn_return_menu">Return To Menu</string>
+    <string name="search_hint">Search stores by name or city...</string>
+    <string name="btn_search">Search</string>
+    <string name="btn_filter">Filter</string>
+    <string name="filter_title">Filter Stores</string>
+    <string name="filter_all">All Stores</string>
+    <string name="filter_favorites">Favorites Only</string>
+    <string name="filter_price_1">Price: $ (Budget)</string>
+    <string name="filter_price_2">Price: $$ (Moderate)</string>
+    <string name="filter_price_3">Price: $$$ (Expensive)</string>
 
     <!-- Card Store Activity -->
     <string name="save_favorite">Save To Favorites</string>
