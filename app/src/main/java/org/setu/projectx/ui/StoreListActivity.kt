@@ -24,7 +24,7 @@ class StoreListActivity : AppCompatActivity() {
     private var currentFilter = FilterType.ALL
 
     enum class FilterType {
-        ALL, FAVORITES, PRICE_1, PRICE_2, PRICE_3
+        ALL, PRICE_1, PRICE_2, PRICE_3
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -92,7 +92,6 @@ class StoreListActivity : AppCompatActivity() {
 
             val matchesFilter = when (currentFilter) {
                 FilterType.ALL -> true
-                FilterType.FAVORITES -> store.isFavorite
                 FilterType.PRICE_1 -> store.priceLevel == 1
                 FilterType.PRICE_2 -> store.priceLevel == 2
                 FilterType.PRICE_3 -> store.priceLevel == 3
@@ -106,7 +105,6 @@ class StoreListActivity : AppCompatActivity() {
     private fun showFilterDialog() {
         val options = arrayOf(
             getString(R.string.filter_all),
-            getString(R.string.filter_favorites),
             getString(R.string.filter_price_1),
             getString(R.string.filter_price_2),
             getString(R.string.filter_price_3)
@@ -114,10 +112,9 @@ class StoreListActivity : AppCompatActivity() {
 
         val checkedItem = when (currentFilter) {
             FilterType.ALL -> 0
-            FilterType.FAVORITES -> 1
-            FilterType.PRICE_1 -> 2
-            FilterType.PRICE_2 -> 3
-            FilterType.PRICE_3 -> 4
+            FilterType.PRICE_1 -> 1
+            FilterType.PRICE_2 -> 2
+            FilterType.PRICE_3 -> 3
         }
 
         AlertDialog.Builder(this)
@@ -125,10 +122,9 @@ class StoreListActivity : AppCompatActivity() {
             .setSingleChoiceItems(options, checkedItem) { dialog, which ->
                 currentFilter = when (which) {
                     0 -> FilterType.ALL
-                    1 -> FilterType.FAVORITES
-                    2 -> FilterType.PRICE_1
-                    3 -> FilterType.PRICE_2
-                    4 -> FilterType.PRICE_3
+                    1 -> FilterType.PRICE_1
+                    2 -> FilterType.PRICE_2
+                    3 -> FilterType.PRICE_3
                     else -> FilterType.ALL
                 }
                 filterStores()
