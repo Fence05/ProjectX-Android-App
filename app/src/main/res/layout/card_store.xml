@@ -14,6 +14,16 @@
         android:textStyle="bold"
         tools:text="Store Title" />
 
+    <ImageView
+        android:id="@+id/storeImage"
+        android:layout_width="match_parent"
+        android:layout_height="140dp"
+        android:layout_marginBottom="12dp"
+        android:adjustViewBounds="true"
+        android:contentDescription="@string/store_image_desc"
+        android:scaleType="centerCrop"
+        tools:src="@android:drawable/ic_menu_gallery" />
+
     <TextView
         android:id="@+id/cityText"
         android:layout_width="match_parent"

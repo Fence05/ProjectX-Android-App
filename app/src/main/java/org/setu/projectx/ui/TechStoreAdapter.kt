@@ -1,9 +1,11 @@
 package org.setu.projectx.ui
 
+import android.net.Uri
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.Button
+import android.widget.ImageView
 import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
 import org.setu.projectx.models.TechStore
@@ -15,10 +17,12 @@ class TechStoreAdapter(
     private val onEdit: ((TechStore) -> Unit)? = null,
     private val onDelete: ((TechStore) -> Unit)? = null,
     private val onFavoriteToggle: ((TechStore) -> Unit)? = null,
-    private val onNoteEdit: ((TechStore) -> Unit)? = null
+    private val onNoteEdit: ((TechStore) -> Unit)? = null,
+    private val onImageSelect: ((TechStore) -> Unit)? = null
 ) : RecyclerView.Adapter<TechStoreAdapter.MainHolder>() {
 
     class MainHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
+        val storeImage: ImageView = itemView.findViewById(R.id.storeImage)
         val storeTitle: TextView = itemView.findViewById(R.id.storeTitle)
         val cityText: TextView = itemView.findViewById(R.id.cityText)
         val coordinatesText: TextView = itemView.findViewById(R.id.coordinatesText)
@@ -26,6 +30,7 @@ class TechStoreAdapter(
         val userFinishedNote: TextView? = itemView.findViewById(R.id.userFinishedNote)
         val userOwnNotes: TextView? = itemView.findViewById(R.id.userOwnNotes)
         val button_Edit_Note: Button? = itemView.findViewById(R.id.button_Edit_Note)
+        val button_Select_Image: Button? = itemView.findViewById(R.id.button_Select_Image)
         val favoritesButton: Button? = itemView.findViewById(R.id.FavoritesButton)
         val detailsButton: Button? = itemView.findViewById(R.id.detailsButton)
     }
@@ -42,6 +47,13 @@ class TechStoreAdapter(
         position: Int
     ) {
         val store = stores[position]
+
+        val imageUri = store.imageUri?.let { Uri.parse(it) }
+        if (imageUri != null) {
+            holder.storeImage.setImageURI(imageUri)
+        } else {
+            holder.storeImage.setImageResource(android.R.drawable.ic_menu_gallery)
+        }
 
         holder.storeTitle.text = "${store.id}: ${store.name}"
         holder.cityText.text = store.city
