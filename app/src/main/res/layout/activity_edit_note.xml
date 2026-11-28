@@ -6,13 +6,15 @@
     android:orientation="vertical"
     android:padding="20dp">
 
-    <TextView
-        android:id="@+id/editNoteTitle"
+    <ImageView
+        android:id="@+id/imageViewStore"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="@string/btn_edit_note"
-        android:textSize="24sp"
-        android:textStyle="bold" />
+        android:layout_height="160dp"
+        android:layout_marginTop="16dp"
+        android:adjustViewBounds="true"
+        android:contentDescription="@string/store_image_desc"
+        android:scaleType="centerCrop"
+        tools:src="@android:drawable/ic_menu_gallery" />
 
     <TextView
         android:id="@+id/storeNameHeader"
@@ -21,6 +23,14 @@
         android:layout_marginTop="10dp"
         android:textSize="20sp"
         tools:text="Store Name" />
+
+    <TextView
+        android:id="@+id/editNoteTitle"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/btn_edit_note"
+        android:textSize="24sp"
+        android:textStyle="bold" />
 
     <EditText
         android:id="@+id/noteEditText"

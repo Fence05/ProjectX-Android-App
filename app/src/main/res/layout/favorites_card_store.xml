@@ -6,6 +6,16 @@
     android:orientation="vertical"
     android:padding="16dp">
 
+    <ImageView
+        android:id="@+id/storeImage"
+        android:layout_width="match_parent"
+        android:layout_height="140dp"
+        android:scaleType="centerCrop"
+        android:adjustViewBounds="true"
+        android:layout_marginBottom="12dp"
+        android:contentDescription="@string/store_image_desc"
+        tools:src="@android:drawable/ic_menu_gallery" />
+
     <TextView
         android:id="@+id/storeTitle"
         tools:text="Store Title"
@@ -53,6 +63,13 @@
             android:layout_height="match_parent"
             android:layout_weight="1"
             android:text="@string/btn_edit_note" />
+
+        <Button
+            android:id="@+id/button_Select_Image"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:text="@string/btn_select_image" />
 
         <Button
             android:id="@+id/FavoritesButton"

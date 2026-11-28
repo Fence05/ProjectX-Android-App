@@ -38,4 +38,6 @@
     <string name="hint_enter_note">Enter note here...</string>
     <string name="btn_save_note">Save Note</string>
     <string name="btn_cancel">Cancel</string>
+    <string name="btn_select_image">Select Image</string>
+    <string name="store_image_desc">Store Image</string>
 </resources>
