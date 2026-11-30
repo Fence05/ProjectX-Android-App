@@ -67,6 +67,32 @@ class StoreDetailActivity : AppCompatActivity() {
             imagePicker.launch(arrayOf("image/*"))
         }
 
+        val mapPicker = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
+            if (result.resultCode == RESULT_OK) {
+                val data = result.data ?: return@registerForActivityResult
+                val lat = data.getDoubleExtra("latitude", 0.0)
+                val lon = data.getDoubleExtra("longitude", 0.0)
+
+                currentStore?.let { store ->
+                    store.latitude = lat
+                    store.longitude = lon
+                    AppData.TechStores.update(store)
+                    detailCoordinates.text = "Lat: ${store.latitude}, Long: ${store.longitude}"
+                    Timber.i("Updated location for store id=${store.id}: lat=$lat, lon=$lon")
+                }
+            }
+        }
+
+        findViewById<Button>(R.id.buttonLoc).setOnClickListener {
+            val intent = Intent(this, MapPickerActivity::class.java).apply {
+                currentStore?.let {
+                    putExtra("latitude", it.latitude)
+                    putExtra("longitude", it.longitude)
+                }
+            }
+            mapPicker.launch(intent)
+        }
+
         loadStoreData()
 
         detailFavoriteButton.setOnClickListener {

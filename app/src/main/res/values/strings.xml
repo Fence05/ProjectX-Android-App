@@ -40,4 +40,6 @@
     <string name="btn_cancel">Cancel</string>
     <string name="btn_select_image">Select Image</string>
     <string name="store_image_desc">Store Image</string>
+    <string name="btn_pick_location">Pick Location on Map</string>
+    <string name="btn_map">Map Location</string>
 </resources>
