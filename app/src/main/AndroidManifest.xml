@@ -35,6 +35,9 @@
         <activity
             android:name=".ui.StoreDetailActivity"
             android:exported="false" />
+        <activity
+            android:name=".ui.MapPickerActivity"
+            android:exported="false" />
     </application>
 
 </manifest>
