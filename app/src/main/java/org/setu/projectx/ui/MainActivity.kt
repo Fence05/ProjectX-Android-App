@@ -7,6 +7,7 @@ import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import org.setu.projectx.AppData
 import org.setu.projectx.R
 import timber.log.Timber
 
@@ -16,6 +17,7 @@ class MainActivity : AppCompatActivity() {
         enableEdgeToEdge()
         setContentView(R.layout.activity_main)
         Timber.plant(Timber.DebugTree())
+        AppData.initialize(this)
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) {
             v, insets ->
             val systemBars = insets.getInsets(
