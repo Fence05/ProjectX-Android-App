@@ -86,11 +86,22 @@ class EditNoteActivity : AppCompatActivity() {
         val noteText = noteInput.text.toString().trim()
         store.note = noteText
 
+        try {
+            store.validateNote()
+        } catch (e: IllegalArgumentException) {
+            Toast.makeText(
+                this,
+                e.message ?: "Error",
+                Toast.LENGTH_SHORT
+            ).show()
+            return
+        }
+
         AppData.TechStores.update(store)
 
         Toast.makeText(
             this,
-            "Note and image updated",
+            "Note updated",
             Toast.LENGTH_SHORT
         ).show()
 
