@@ -1,0 +1,129 @@
+package org.setu.projectx.ui
+
+import android.net.Uri
+import android.os.Bundle
+import android.widget.ImageView
+import android.widget.TextView
+import androidx.appcompat.app.AppCompatActivity
+
+import org.osmdroid.tileprovider.tilesource.TileSourceFactory
+import org.osmdroid.util.GeoPoint
+import org.osmdroid.views.MapView
+import org.osmdroid.views.overlay.Marker
+import org.osmdroid.views.overlay.CopyrightOverlay
+import org.setu.projectx.AppData
+import org.setu.projectx.R
+import org.setu.projectx.models.TechStore
+
+class MapListActivity : AppCompatActivity() {
+    private lateinit var mapView: MapView
+
+    private lateinit var txtTitle: TextView
+    private lateinit var txtDescription: TextView
+    private lateinit var imgPlace: ImageView
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        setContentView(R.layout.activity_map_list)
+
+        // Initialise views
+        mapView = findViewById(R.id.mapList)
+        txtTitle = findViewById(R.id.mapTitleText)
+        txtDescription = findViewById(R.id.mapDescText)
+        imgPlace = findViewById(R.id.mapImageView)
+
+        // Configure OpenStreetMap
+        mapView.setTileSource(TileSourceFactory.MAPNIK)
+        mapView.setMultiTouchControls(true)
+
+        // Show map attribution
+        mapView.overlays.add(CopyrightOverlay(this))
+
+        // Load placemarks
+        loadMarkers()
+    }
+
+    private fun loadMarkers() {
+
+        val stores = AppData.TechStores.findAll()
+
+        stores.forEach { store ->
+
+            val position = GeoPoint(
+                store.latitude,
+                store.longitude
+            )
+
+            val marker = Marker(mapView)
+
+            marker.position = position
+            marker.title = store.name
+            marker.snippet = store.description
+
+            marker.setAnchor(
+                Marker.ANCHOR_CENTER,
+                Marker.ANCHOR_BOTTOM
+            )
+
+            // Handle marker selection
+            marker.setOnMarkerClickListener { _, _ ->
+
+                displayPlace(store)
+
+                // Return true to consume the click
+                true
+            }
+
+            mapView.overlays.add(marker)
+        }
+
+        // Centre map on first placemark
+        stores.firstOrNull()?.let { first ->
+
+            mapView.controller.setZoom(12.0)
+
+            mapView.controller.setCenter(
+                GeoPoint(first.latitude, first.longitude)
+            )
+        }
+
+        mapView.invalidate()
+    }
+
+    private fun displayPlace(store: TechStore) {
+
+        txtTitle.text = store.name
+
+        txtDescription.text = store.description
+
+        if (store.imageUri != null) {
+            imgPlace.setImageURI(
+                Uri.parse(store.imageUri)
+            )
+        } else {
+            imgPlace.setImageDrawable(null)
+        }
+    }
+
+    override fun onResume() {
+        super.onResume()
+        mapView.onResume()
+    }
+
+    override fun onPause() {
+        mapView.onPause()
+        super.onPause()
+    }
+
+    override fun onDestroy() {
+        mapView.onDetach()
+        super.onDestroy()
+    }
+
+    override fun onLowMemory() {
+        super.onLowMemory()
+
+        mapView.tileProvider.clearTileCache()
+        mapView.invalidate()
+    }
+}

@@ -33,6 +33,9 @@ class MainActivity : AppCompatActivity() {
         val favoritesButton =
             findViewById<Button>(R.id.favoritesButton)
 
+        val mapListButton =
+            findViewById<Button>(R.id.mapListButton)
+
         storesButton.setOnClickListener {
             startActivity(
                 Intent(this, StoreListActivity::class.java)
@@ -42,6 +45,12 @@ class MainActivity : AppCompatActivity() {
         favoritesButton.setOnClickListener {
             startActivity(
                 Intent(this, FavoritesActivity::class.java)
+            )
+        }
+
+        mapListButton.setOnClickListener {
+            startActivity(
+                Intent(this, MapListActivity::class.java)
             )
         }
     }
