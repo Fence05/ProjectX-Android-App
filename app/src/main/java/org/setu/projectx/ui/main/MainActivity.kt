@@ -58,6 +58,8 @@ class MainActivity : AppCompatActivity() {
             )
         }
 
+
+
         val themeToggleButton = findViewById<Button>(R.id.themeToggleButton)
         themeToggleButton.setOnClickListener {
             if (AppCompatDelegate.getDefaultNightMode() == AppCompatDelegate.MODE_NIGHT_YES) {
