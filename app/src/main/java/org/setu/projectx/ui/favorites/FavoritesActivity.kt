@@ -11,6 +11,7 @@ import org.setu.projectx.AppData
 import org.setu.projectx.R
 import org.setu.projectx.ui.detail.StoreDetailActivity
 import org.setu.projectx.ui.map.MapListActivity
+import org.setu.projectx.ui.map.MapPickerActivity
 import org.setu.projectx.ui.edit.EditNoteActivity
 import org.setu.projectx.ui.list.TechStoreAdapter
 import org.setu.projectx.ui.main.MainActivity
@@ -39,6 +40,9 @@ class FavoritesActivity : AppCompatActivity() {
             },
             onNoteEdit = { store ->
                 editNote(store)
+            },
+            onLocationClick = { store ->
+                openMapPicker(store)
             }
         )
 
@@ -70,6 +74,13 @@ class FavoritesActivity : AppCompatActivity() {
                 AppData.TechStores.findFavorites()
             )
         }
+    }
+
+    private fun openMapPicker(store: TechStore) {
+        val intent = Intent(this, MapPickerActivity::class.java)
+        intent.putExtra("latitude", store.latitude)
+        intent.putExtra("longitude", store.longitude)
+        startActivity(intent)
     }
 
     private fun editNote(store: TechStore) {

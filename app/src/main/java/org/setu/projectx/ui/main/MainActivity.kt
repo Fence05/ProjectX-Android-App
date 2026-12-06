@@ -8,8 +8,10 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.app.AppCompatDelegate
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import com.google.firebase.auth.FirebaseAuth
 import org.setu.projectx.AppData
 import org.setu.projectx.R
+import org.setu.projectx.authentication.LoginActivity
 import org.setu.projectx.ui.favorites.FavoritesActivity
 import org.setu.projectx.ui.map.MapListActivity
 import org.setu.projectx.ui.list.StoreListActivity
@@ -40,6 +42,9 @@ class MainActivity : AppCompatActivity() {
         val mapListButton =
             findViewById<Button>(R.id.mapListButton)
 
+        val logoutButton =
+            findViewById<Button>(R.id.logoutButton)
+
         storesButton.setOnClickListener {
             startActivity(
                 Intent(this, StoreListActivity::class.java)
@@ -56,6 +61,15 @@ class MainActivity : AppCompatActivity() {
             startActivity(
                 Intent(this, MapListActivity::class.java)
             )
+        }
+
+        logoutButton.setOnClickListener {
+            FirebaseAuth.getInstance().signOut()
+            val intent = Intent(this, LoginActivity::class.java).apply {
+                flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
+            }
+            startActivity(intent)
+            finish()
         }
 
 
