@@ -1,4 +1,4 @@
-package org.setu.projectx.ui
+package org.setu.projectx.ui.list
 
 import org.setu.projectx.models.TechStore
 

@@ -1,4 +1,4 @@
-package org.setu.projectx.ui
+package org.setu.projectx.ui.detail
 
 import android.content.Intent
 import android.net.Uri
@@ -11,6 +11,8 @@ import androidx.appcompat.app.AppCompatActivity
 import org.setu.projectx.AppData
 import org.setu.projectx.R
 import org.setu.projectx.models.TechStore
+import org.setu.projectx.ui.map.MapPickerActivity
+import org.setu.projectx.extra_utils.setImageSafely
 import timber.log.Timber
 
 class StoreDetailActivity : AppCompatActivity() {

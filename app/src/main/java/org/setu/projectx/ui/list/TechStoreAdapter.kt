@@ -1,4 +1,4 @@
-package org.setu.projectx.ui
+package org.setu.projectx.ui.list
 
 import android.net.Uri
 import android.view.LayoutInflater
@@ -10,6 +10,7 @@ import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
 import org.setu.projectx.models.TechStore
 import org.setu.projectx.R
+import org.setu.projectx.extra_utils.setImageSafely
 
 class TechStoreAdapter(
     private var stores: List<TechStore>,

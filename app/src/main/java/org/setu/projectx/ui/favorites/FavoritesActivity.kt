@@ -1,4 +1,4 @@
-package org.setu.projectx.ui
+package org.setu.projectx.ui.favorites
 
 import android.content.Intent
 import android.os.Bundle
@@ -9,6 +9,11 @@ import androidx.recyclerview.widget.RecyclerView
 import org.setu.projectx.models.TechStore
 import org.setu.projectx.AppData
 import org.setu.projectx.R
+import org.setu.projectx.ui.detail.StoreDetailActivity
+import org.setu.projectx.ui.map.MapListActivity
+import org.setu.projectx.ui.edit.EditNoteActivity
+import org.setu.projectx.ui.list.TechStoreAdapter
+import org.setu.projectx.ui.main.MainActivity
 
 class FavoritesActivity : AppCompatActivity() {
 
@@ -74,7 +79,7 @@ class FavoritesActivity : AppCompatActivity() {
     }
 
     private fun editStore(store: TechStore) {
-        val intent = Intent(this, MainActivity::class.java)
+        val intent = Intent(this, StoreDetailActivity::class.java)
         intent.putExtra("id", store.id)
         startActivity(intent)
     }

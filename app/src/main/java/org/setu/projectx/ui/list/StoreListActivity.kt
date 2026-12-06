@@ -1,4 +1,4 @@
-package org.setu.projectx.ui
+package org.setu.projectx.ui.list
 
 import android.content.Intent
 import android.os.Bundle
@@ -11,6 +11,8 @@ import androidx.recyclerview.widget.RecyclerView
 import org.setu.projectx.AppData
 import org.setu.projectx.R
 import org.setu.projectx.models.TechStore
+import org.setu.projectx.ui.detail.StoreDetailActivity
+import org.setu.projectx.ui.main.MainActivity
 import timber.log.Timber
 
 class StoreListActivity : AppCompatActivity() {

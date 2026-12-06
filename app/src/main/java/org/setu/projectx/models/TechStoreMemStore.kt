@@ -5,7 +5,7 @@ import com.google.gson.GsonBuilder
 import com.google.gson.reflect.TypeToken
 import java.io.File
 import java.util.concurrent.atomic.AtomicLong
-import org.setu.projectx.SampleStores
+import org.setu.projectx.data.SampleStores
 import timber.log.Timber
 
 class TechStoreMemStore(private val file: File) {
@@ -72,6 +72,7 @@ class TechStoreMemStore(private val file: File) {
             foundStore.isFavorite = store.isFavorite
             foundStore.imageUri = store.imageUri
             save()
+            syncFirestore(foundStore)
             Timber.i("Updated store [id=${store.id}, name=${store.name}]")
             true
         } else {
@@ -85,6 +86,12 @@ class TechStoreMemStore(private val file: File) {
         return if (foundStore != null) {
             stores.remove(foundStore)
             save()
+            try {
+                val db = FirebaseFirestore.getInstance()
+                db.collection("favorite_stores").document(id.toString()).delete()
+            } catch (e: Throwable) {
+                Timber.e(e, "Error deleting store id=$id from Firestore")
+            }
             Timber.i("Deleted store with id=$id")
             true
         } else {
@@ -108,20 +115,26 @@ class TechStoreMemStore(private val file: File) {
         return if (foundStore != null) {
             foundStore.isFavorite = !foundStore.isFavorite
             save()
-            try {
-                val db = FirebaseFirestore.getInstance()
-                val storeRef = db.collection("favorite_stores").document(foundStore.id.toString())
-                if (foundStore.isFavorite) {
-                    storeRef.set(foundStore)
-                } else {
-                    storeRef.delete()
-                }
-            } catch (_: Throwable) {}
+            syncFirestore(foundStore)
             Timber.i("Toggled favorite for store id=$id, isFavorite=${foundStore.isFavorite}")
             true
         } else {
             Timber.w("Failed to toggle favorite: store with id=$id not found")
             false
+        }
+    }
+
+    private fun syncFirestore(store: TechStore) {
+        try {
+            val db = FirebaseFirestore.getInstance()
+            val storeRef = db.collection("favorite_stores").document(store.id.toString())
+            if (store.isFavorite) {
+                storeRef.set(store)
+            } else {
+                storeRef.delete()
+            }
+        } catch (e: Throwable) {
+            Timber.e(e, "Error syncing favorite store id=${store.id} with Firestore")
         }
     }
 }

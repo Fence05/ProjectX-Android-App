@@ -1,6 +1,5 @@
-package org.setu.projectx.ui
+package org.setu.projectx.ui.map
 
-import android.app.Activity
 import android.os.Bundle
 import android.widget.Button
 import androidx.activity.enableEdgeToEdge
@@ -66,7 +65,7 @@ class MapPickerActivity : AppCompatActivity() {
                 putExtra("longitude", point.longitude)
             }
 
-            setResult(Activity.RESULT_OK, result)
+            setResult(RESULT_OK, result)
             finish()
         }
     }
