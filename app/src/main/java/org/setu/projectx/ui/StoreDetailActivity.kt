@@ -1,6 +1,7 @@
 package org.setu.projectx.ui
 
 import android.content.Intent
+import android.graphics.BitmapFactory
 import android.net.Uri
 import android.os.Bundle
 import android.widget.Button
@@ -54,7 +55,7 @@ class StoreDetailActivity : AppCompatActivity() {
                 }
 
                 selectedImageUri = uri
-                imagePreview.setImageURI(uri)
+                setImageSafely(imagePreview, uri)
                 currentStore?.let { store ->
                     store.imageUri = uri.toString()
                     AppData.TechStores.update(store)
@@ -120,12 +121,28 @@ class StoreDetailActivity : AppCompatActivity() {
             detailDescription.text = store.description
             updateFavoriteButton()
 
-            selectedImageUri = store.imageUri?.let { Uri.parse(it) }
-            if (selectedImageUri != null) {
-                imagePreview.setImageURI(selectedImageUri)
-            } else {
-                imagePreview.setImageResource(android.R.drawable.ic_menu_gallery)
+            selectedImageUri = store.imageUri?.let { if (it.isNotBlank()) Uri.parse(it) else null }
+            setImageSafely(imagePreview, selectedImageUri)
+        }
+    }
+
+    private fun setImageSafely(imageView: ImageView, uri: Uri?) {
+        if (uri == null) {
+            imageView.setImageResource(android.R.drawable.ic_menu_gallery)
+            return
+        }
+        try {
+            val options = BitmapFactory.Options().apply { inJustDecodeBounds = true }
+            contentResolver.openInputStream(uri)?.use { stream ->
+                BitmapFactory.decodeStream(stream, null, options)
             }
+            if (options.outWidth > 4096 || options.outHeight > 4096 || (options.outWidth.toLong() * options.outHeight > 16_000_000L)) {
+                imageView.setImageDrawable(null)
+            } else {
+                imageView.setImageURI(uri)
+            }
+        } catch (_: Throwable) {
+            imageView.setImageDrawable(null)
         }
     }
 
