@@ -19,7 +19,7 @@ class TechStoreAdapter(
     private val onDelete: ((TechStore) -> Unit)? = null,
     private val onFavoriteToggle: ((TechStore) -> Unit)? = null,
     private val onNoteEdit: ((TechStore) -> Unit)? = null,
-    private val onImageSelect: ((TechStore) -> Unit)? = null
+    private val onLocationClick: ((TechStore) -> Unit)? = null
 ) : RecyclerView.Adapter<TechStoreAdapter.MainHolder>() {
 
     class MainHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
@@ -31,7 +31,7 @@ class TechStoreAdapter(
         val userFinishedNote: TextView? = itemView.findViewById(R.id.userFinishedNote)
         val userOwnNotes: TextView? = itemView.findViewById(R.id.userOwnNotes)
         val button_Edit_Note: Button? = itemView.findViewById(R.id.button_Edit_Note)
-        val button_Select_Image: Button? = itemView.findViewById(R.id.button_Select_Image)
+        val button_Add_To_Map: Button? = itemView.findViewById(R.id.button_Add_To_Map)
         val favoritesButton: Button? = itemView.findViewById(R.id.FavoritesButton)
         val detailsButton: Button? = itemView.findViewById(R.id.detailsButton)
     }
@@ -73,6 +73,7 @@ class TechStoreAdapter(
         holder.itemView.setOnClickListener { onEdit?.invoke(store) }
         holder.favoritesButton?.setOnClickListener { onFavoriteToggle?.invoke(store) }
         holder.button_Edit_Note?.setOnClickListener { onNoteEdit?.invoke(store) }
+        holder.button_Add_To_Map?.setOnClickListener { onLocationClick?.invoke(store) }
     }
 
     override fun getItemCount(): Int {

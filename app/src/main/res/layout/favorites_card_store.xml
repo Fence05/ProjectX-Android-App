@@ -69,13 +69,13 @@
             android:text="@string/btn_edit_note" />
 
         <Button
-            android:id="@+id/button_Select_Image"
+            android:id="@+id/button_Add_To_Map"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginHorizontal="2dp"
             android:layout_weight="1"
             android:paddingHorizontal="4dp"
-            android:text="@string/btn_select_image"
+            android:text="@string/btn_add_to_map"
             android:textSize="11sp" />
 
         <Button
