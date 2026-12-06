@@ -6,7 +6,7 @@
     <color name="light_primary">#1976D2</color>
     <color name="light_on_primary">#FFFFFF</color>
 
-    <!-- Dark Mode Colors (Dark Grey-ish) -->
+    <!-- Dark Mode Colors -->
     <color name="dark_grey_background">#1C1C1E</color>
     <color name="dark_grey_surface">#2C2C2E</color>
     <color name="dark_grey_surface_variant">#3A3A3C</color>
