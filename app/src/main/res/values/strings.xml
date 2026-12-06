@@ -45,4 +45,15 @@
     <string name="btn_pick_location">Pick Location on Map</string>
     <string name="btn_map">Map Location</string>
     <string name="btn_map_list">Map List</string>
+
+    <!-- Auth / Login -->
+    <string name="title_auth">Tech Store Login</string>
+    <string name="hint_email">Email Address</string>
+    <string name="hint_password">Password</string>
+    <string name="btn_login">Log In</string>
+    <string name="btn_register">Register / Sign Up</string>
+    <string name="btn_logout">Log Out</string>
+    <string name="auth_success">Authentication successful!</string>
+    <string name="auth_failed">Authentication failed: </string>
+    <string name="auth_empty_fields">Please enter email and password</string>
 </resources>
