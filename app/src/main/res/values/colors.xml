@@ -1,3 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- Light Mode Colors -->
+    <color name="light_background">#F8F9FA</color>
+    <color name="light_surface">#FFFFFF</color>
+    <color name="light_primary">#1976D2</color>
+    <color name="light_on_primary">#FFFFFF</color>
+
+    <!-- Dark Mode Colors (Dark Grey-ish) -->
+    <color name="dark_grey_background">#1C1C1E</color>
+    <color name="dark_grey_surface">#2C2C2E</color>
+    <color name="dark_grey_surface_variant">#3A3A3C</color>
+    <color name="dark_grey_primary">#64B5F6</color>
+    <color name="dark_grey_on_primary">#1C1C1E</color>
+    <color name="dark_grey_on_background">#F2F2F7</color>
+    <color name="dark_grey_on_surface">#E5E5EA</color>
 </resources>
