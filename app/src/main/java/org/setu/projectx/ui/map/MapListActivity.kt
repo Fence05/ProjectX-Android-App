@@ -1,4 +1,4 @@
-package org.setu.projectx.ui
+package org.setu.projectx.ui.map
 
 import android.net.Uri
 import android.os.Bundle
@@ -13,6 +13,7 @@ import org.osmdroid.views.overlay.Marker
 import org.osmdroid.views.overlay.CopyrightOverlay
 import org.setu.projectx.AppData
 import org.setu.projectx.R
+import org.setu.projectx.extra_utils.setImageSafely
 import org.setu.projectx.models.TechStore
 
 class MapListActivity : AppCompatActivity() {

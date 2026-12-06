@@ -1,4 +1,4 @@
-package org.setu.projectx.ui
+package org.setu.projectx.ui.main
 
 import android.content.Intent
 import android.os.Bundle
@@ -9,6 +9,9 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import org.setu.projectx.AppData
 import org.setu.projectx.R
+import org.setu.projectx.ui.favorites.FavoritesActivity
+import org.setu.projectx.ui.map.MapListActivity
+import org.setu.projectx.ui.list.StoreListActivity
 import timber.log.Timber
 
 class MainActivity : AppCompatActivity() {

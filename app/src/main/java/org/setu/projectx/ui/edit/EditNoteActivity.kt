@@ -1,4 +1,4 @@
-package org.setu.projectx.ui
+package org.setu.projectx.ui.edit
 
 import android.os.Bundle
 import android.widget.Button

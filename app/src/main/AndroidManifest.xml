@@ -14,7 +14,7 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.ProjectX">
         <activity
-            android:name=".ui.MainActivity"
+            android:name=".ui.main.MainActivity"
             android:exported="true"
             android:windowSoftInputMode="adjustResize">
             <intent-filter>
@@ -24,22 +24,22 @@
             </intent-filter>
         </activity>
         <activity
-            android:name=".ui.StoreListActivity"
+            android:name=".ui.list.StoreListActivity"
             android:exported="false" />
         <activity
-            android:name=".ui.FavoritesActivity"
+            android:name=".ui.favorites.FavoritesActivity"
             android:exported="false" />
         <activity
-            android:name=".ui.EditNoteActivity"
+            android:name=".ui.edit.EditNoteActivity"
             android:exported="false" />
         <activity
-            android:name=".ui.StoreDetailActivity"
+            android:name=".ui.detail.StoreDetailActivity"
             android:exported="false" />
         <activity
-            android:name=".ui.MapPickerActivity"
+            android:name=".ui.map.MapPickerActivity"
             android:exported="false" />
         <activity
-            android:name=".ui.MapListActivity"
+            android:name=".ui.map.MapListActivity"
             android:exported="false" />
     </application>
 

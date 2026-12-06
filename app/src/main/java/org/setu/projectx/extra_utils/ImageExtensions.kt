@@ -1,12 +1,13 @@
-package org.setu.projectx.ui
+package org.setu.projectx.extra_utils
 
+import android.R
 import android.graphics.BitmapFactory
 import android.net.Uri
 import android.widget.ImageView
 
 fun ImageView.setImageSafely(uri: Uri?) {
     if (uri == null) {
-        setImageResource(android.R.drawable.ic_menu_gallery)
+        setImageResource(R.drawable.ic_menu_gallery)
         return
     }
     try {
