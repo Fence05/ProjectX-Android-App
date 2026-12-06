@@ -5,6 +5,7 @@
     <string name="main_title">Tech Store Locator</string>
     <string name="btn_tech_stores">Tech Stores</string>
     <string name="btn_favorite_stores">Favorite Stores</string>
+    <string name="btn_toggle_theme">Toggle Dark Mode</string>
 
     <!-- Store List Activity -->
     <string name="title_tech_stores">Tech Stores</string>
