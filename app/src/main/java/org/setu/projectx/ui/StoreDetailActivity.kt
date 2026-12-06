@@ -54,7 +54,7 @@ class StoreDetailActivity : AppCompatActivity() {
                 }
 
                 selectedImageUri = uri
-                imagePreview.setImageURI(uri)
+                imagePreview.setImageSafely(uri)
                 currentStore?.let { store ->
                     store.imageUri = uri.toString()
                     AppData.TechStores.update(store)
@@ -120,12 +120,8 @@ class StoreDetailActivity : AppCompatActivity() {
             detailDescription.text = store.description
             updateFavoriteButton()
 
-            selectedImageUri = store.imageUri?.let { Uri.parse(it) }
-            if (selectedImageUri != null) {
-                imagePreview.setImageURI(selectedImageUri)
-            } else {
-                imagePreview.setImageResource(android.R.drawable.ic_menu_gallery)
-            }
+            selectedImageUri = store.imageUri?.let { if (it.isNotBlank()) Uri.parse(it) else null }
+            imagePreview.setImageSafely(selectedImageUri)
         }
     }
 

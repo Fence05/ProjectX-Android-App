@@ -40,6 +40,15 @@ class FavoritesActivity : AppCompatActivity() {
         recyclerView.layoutManager = LinearLayoutManager(this)
         recyclerView.adapter = adapter
 
+        // view favorited stores on the map
+        val mapFavoritesButton = findViewById<Button>(R.id.mapFavoritesButton)
+        mapFavoritesButton.setOnClickListener {
+            val intent = Intent(this, MapListActivity::class.java).apply {
+                putExtra("onlyFavorites", true)
+            }
+            startActivity(intent)
+        }
+
         val returnButton = findViewById<Button>(R.id.returnButtonFavorites)
         returnButton.setOnClickListener {
             startActivity(

@@ -29,10 +29,19 @@
         </androidx.recyclerview.widget.RecyclerView>
 
         <Button
+            android:id="@+id/mapFavoritesButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/btn_view_favorites_on_map"
+            android:layout_marginHorizontal="16dp"
+            android:layout_marginBottom="8dp"/>
+
+        <Button
             android:id="@+id/returnButtonFavorites"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="@string/btn_return_favorites_to_menu"
+            android:layout_marginHorizontal="16dp"
             android:layout_marginBottom="20dp"/>
     </LinearLayout>
 

@@ -32,6 +32,7 @@
 
     <!-- Favorite Stores Activity -->
     <string name="title_favorite_stores">Favorite Stores</string>
+    <string name="btn_view_favorites_on_map">View Favorites on Map</string>
     <string name="btn_return_favorites_to_menu">Return To Menu</string>
 
     <!-- Edit Note Activity -->

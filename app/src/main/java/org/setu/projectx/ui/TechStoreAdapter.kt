@@ -48,12 +48,8 @@ class TechStoreAdapter(
     ) {
         val store = stores[position]
 
-        val imageUri = store.imageUri?.let { Uri.parse(it) }
-        if (imageUri != null) {
-            holder.storeImage.setImageURI(imageUri)
-        } else {
-            holder.storeImage.setImageResource(android.R.drawable.ic_menu_gallery)
-        }
+        val imageUri = store.imageUri?.let { if (it.isNotBlank()) Uri.parse(it) else null }
+        holder.storeImage.setImageSafely(imageUri)
 
         holder.storeTitle.text = "${store.id}: ${store.name}"
         holder.cityText.text = store.city

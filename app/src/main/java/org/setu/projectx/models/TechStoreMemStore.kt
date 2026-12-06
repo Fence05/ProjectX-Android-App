@@ -1,5 +1,6 @@
 package org.setu.projectx.models
 
+import com.google.firebase.firestore.FirebaseFirestore
 import com.google.gson.GsonBuilder
 import com.google.gson.reflect.TypeToken
 import java.io.File
@@ -107,6 +108,15 @@ class TechStoreMemStore(private val file: File) {
         return if (foundStore != null) {
             foundStore.isFavorite = !foundStore.isFavorite
             save()
+            try {
+                val db = FirebaseFirestore.getInstance()
+                val storeRef = db.collection("favorite_stores").document(foundStore.id.toString())
+                if (foundStore.isFavorite) {
+                    storeRef.set(foundStore)
+                } else {
+                    storeRef.delete()
+                }
+            } catch (_: Throwable) {}
             Timber.i("Toggled favorite for store id=$id, isFavorite=${foundStore.isFavorite}")
             true
         } else {
