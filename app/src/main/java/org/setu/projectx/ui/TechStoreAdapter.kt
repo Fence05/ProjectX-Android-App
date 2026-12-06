@@ -1,6 +1,5 @@
 package org.setu.projectx.ui
 
-import android.graphics.BitmapFactory
 import android.net.Uri
 import android.view.LayoutInflater
 import android.view.View
@@ -50,7 +49,7 @@ class TechStoreAdapter(
         val store = stores[position]
 
         val imageUri = store.imageUri?.let { if (it.isNotBlank()) Uri.parse(it) else null }
-        setImageSafely(holder.storeImage, imageUri)
+        holder.storeImage.setImageSafely(imageUri)
 
         holder.storeTitle.text = "${store.id}: ${store.name}"
         holder.cityText.text = store.city
@@ -73,26 +72,6 @@ class TechStoreAdapter(
         holder.itemView.setOnClickListener { onEdit?.invoke(store) }
         holder.favoritesButton?.setOnClickListener { onFavoriteToggle?.invoke(store) }
         holder.button_Edit_Note?.setOnClickListener { onNoteEdit?.invoke(store) }
-    }
-
-    private fun setImageSafely(imageView: ImageView, uri: Uri?) {
-        if (uri == null) {
-            imageView.setImageResource(android.R.drawable.ic_menu_gallery)
-            return
-        }
-        try {
-            val options = BitmapFactory.Options().apply { inJustDecodeBounds = true }
-            imageView.context.contentResolver.openInputStream(uri)?.use { stream ->
-                BitmapFactory.decodeStream(stream, null, options)
-            }
-            if (options.outWidth > 4096 || options.outHeight > 4096 || (options.outWidth.toLong() * options.outHeight > 16_000_000L)) {
-                imageView.setImageDrawable(null)
-            } else {
-                imageView.setImageURI(uri)
-            }
-        } catch (_: Throwable) {
-            imageView.setImageDrawable(null)
-        }
     }
 
     override fun getItemCount(): Int {
